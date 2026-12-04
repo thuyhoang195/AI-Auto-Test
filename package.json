@@ -1,0 +1,22 @@
+{
+  "name": "bravo-playwright-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright + TypeScript automation framework cho BRAVO",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report",
+    "codegen": "playwright codegen https://b10-net8.bravo.com.vn/#/auth/login?returnUrl=main-window",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "dotenv": "^18.0.10",
+    "typescript": "^7.0.2"
+  }
+}
