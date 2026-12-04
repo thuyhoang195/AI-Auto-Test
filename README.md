@@ -50,6 +50,7 @@ tests/auth/login.spec.ts      Test case đăng nhập
 
 ## Lưu ý
 
+- Nếu PowerShell báo `running scripts is disabled on this system`, dùng `npm.cmd` và `npx.cmd` thay cho `npm`, `npx`.
 - Selector màn hình đăng nhập lấy từ giao diện thật (thuộc tính `data-auto`). Điều kiện "đăng nhập thành công"
   (URL chứa `main-window`) và request `POST` trong test sai mật khẩu chưa được kiểm chứng.
 - Nếu Chromium của Playwright báo `spawn UNKNOWN` khi chạy có giao diện, đặt `PW_CHANNEL=chrome` trong `.env`.
