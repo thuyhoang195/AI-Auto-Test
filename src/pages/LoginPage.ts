@@ -8,16 +8,18 @@ export class LoginPage extends BasePage {
 
   readonly usernameInput: Locator;
   readonly passwordInput: Locator;
-  readonly connectionField: Locator;
+  readonly connectionButton: Locator;
+  readonly connectionMenu: Locator;
   readonly submitButton: Locator;
   readonly licenseExpiredNotice: Locator;
 
   constructor(page: Page) {
     super(page);
-    this.usernameInput = page.locator(loginSelectors.username).first();
-    this.passwordInput = page.locator(loginSelectors.password).first();
-    this.connectionField = page.locator(loginSelectors.connection).first();
-    this.submitButton = page.getByRole('button', { name: loginSelectors.submitName }).first();
+    this.usernameInput = page.locator(loginSelectors.username);
+    this.passwordInput = page.locator(loginSelectors.password);
+    this.connectionButton = page.locator(loginSelectors.connectionButton);
+    this.connectionMenu = page.locator(loginSelectors.connectionMenu);
+    this.submitButton = page.locator(loginSelectors.submit);
     this.licenseExpiredNotice = page.getByText(loginSelectors.licenseExpiredText);
   }
 
@@ -33,47 +35,22 @@ export class LoginPage extends BasePage {
     }
   }
 
-  /** Chọn kết nối. Hỗ trợ <select>, combobox/dropdown tuỳ biến và ô nhập tự do. */
+  /** Chọn kết nối trong menu của nút "Kết nối: ...". */
   async selectConnection(connection: string): Promise<void> {
-    const field = this.connectionField;
-    await expect(field).toBeVisible();
+    await this.connectionButton.click();
+    await this.connectionMenu.locator(`[data-auto="${connection}"]`).click();
+    await this.expectConnection(connection);
+  }
 
-    if (await field.evaluate((el) => el.tagName === 'SELECT')) {
-      await field.selectOption({ label: connection });
-      return;
-    }
-
-    if ((await this.readValue(field)) === connection) return;
-
-    await field.click();
-    if (await field.isEditable()) {
-      await field.fill(connection);
-    }
-
-    const option = this.page
-      .getByRole('option', { name: connection, exact: true })
-      .or(this.page.getByText(connection, { exact: true }))
-      .first();
-    const hasOption = await option
-      .waitFor({ state: 'visible', timeout: 5_000 })
-      .then(() => true)
-      .catch(() => false);
-
-    if (hasOption) {
-      await option.click();
-    } else {
-      await field.press('Tab');
-    }
-
-    await expect
-      .poll(() => this.readValue(field), { message: `Không chọn được kết nối "${connection}"` })
-      .toContain(connection);
+  async expectConnection(connection: string): Promise<void> {
+    await expect(this.connectionButton).toHaveText(`Kết nối: ${connection}`);
   }
 
   async login({ username, password, connection }: Credentials): Promise<void> {
+    // Chọn kết nối trước để việc đổi kết nối không làm mất dữ liệu đã nhập.
+    await this.selectConnection(connection);
     await this.usernameInput.fill(username);
     await this.passwordInput.fill(password);
-    await this.selectConnection(connection);
     await this.submitButton.click();
   }
 
@@ -86,11 +63,5 @@ export class LoginPage extends BasePage {
   async expectStillOnLogin(): Promise<void> {
     await expect(this.page).toHaveURL(/auth\/login/);
     await expect(this.passwordInput).toBeVisible();
-  }
-
-  private async readValue(field: Locator): Promise<string> {
-    return field.evaluate((el) =>
-      (el instanceof HTMLInputElement ? el.value : (el.textContent ?? '')).trim(),
-    );
   }
 }

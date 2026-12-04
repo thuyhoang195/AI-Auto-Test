@@ -1,36 +1,14 @@
 /**
- * Toàn bộ selector của màn hình đăng nhập.
- *
- * CHƯA KIỂM CHỨNG trên giao diện thật: tại thời điểm tạo framework, server trả về
- * trang "hết hạn được cấp phép truy cập" thay cho form đăng nhập.
- * Khi trang hoạt động lại, chạy `npm run codegen` để lấy selector chính xác và sửa tại đây.
+ * Toàn bộ selector của màn hình đăng nhập, lấy từ giao diện thật (BRAVO 10, phiên bản 10.9.7.0).
+ * Ưu tiên thuộc tính `data-auto` mà ứng dụng cung cấp sẵn cho automation.
  */
 export const loginSelectors = {
-  username: [
-    'input[formcontrolname*="user" i]',
-    'input[name*="user" i]',
-    'input[id*="user" i]',
-    'input[autocomplete="username"]',
-    'input[placeholder*="đăng nhập" i]',
-    'input[placeholder*="người dùng" i]',
-    'input[placeholder*="user" i]',
-  ].join(', '),
-
-  password: 'input[type="password"]',
-
-  connection: [
-    'select',
-    '[formcontrolname*="connect" i] input',
-    'input[formcontrolname*="connect" i]',
-    '[formcontrolname*="connect" i][role="combobox"]',
-    'input[name*="connect" i]',
-    'input[id*="connect" i]',
-    'input[placeholder*="kết nối" i]',
-    'input[placeholder*="connection" i]',
-    '[role="combobox"]',
-  ].join(', '),
-
-  submitName: /đăng nhập|log ?in|sign ?in/i,
+  username: '[data-auto="txtUserName"] input',
+  // Ô mật khẩu của BRAVO có type="text" khi mới tải trang nên không dùng input[type=password].
+  password: '[data-auto="txtPassword"] input',
+  submit: '[data-auto="btnLogin"] > button',
+  connectionButton: '[data-auto="btnSettings"] > button',
+  connectionMenu: '.login-connection-menu',
 
   licenseExpiredText: /hết hạn được cấp phép truy cập/i,
 };

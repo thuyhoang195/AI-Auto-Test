@@ -25,7 +25,12 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } },
+      use: {
+        ...devices['Desktop Chrome'],
+        viewport: { width: 1440, height: 900 },
+        // PW_CHANNEL=chrome | msedge: dùng trình duyệt cài sẵn trên máy thay cho Chromium của Playwright.
+        channel: process.env.PW_CHANNEL || undefined,
+      },
     },
   ],
 });

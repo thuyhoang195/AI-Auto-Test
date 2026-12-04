@@ -44,15 +44,15 @@ tests/auth/login.spec.ts      Test case đăng nhập
 ## Test case
 
 1. Hiển thị form đăng nhập (`@smoke`)
-2. Đăng nhập thành công với tài khoản hợp lệ (`@smoke`)
-3. Đăng nhập thất bại khi sai mật khẩu (lưu ý chính sách khoá tài khoản nếu chạy lặp nhiều lần)
+2. Chọn được kết nối (`@smoke`)
+3. Đăng nhập thành công với tài khoản hợp lệ (`@smoke`)
+4. Đăng nhập thất bại khi sai mật khẩu (lưu ý chính sách khoá tài khoản nếu chạy lặp nhiều lần)
 
 ## Lưu ý
 
-- **Selector chưa được kiểm chứng trên giao diện thật.** Khi tạo framework, server trả về thông báo
-  "Dịch vụ hiện không khả dụng do đã hết hạn được cấp phép truy cập". Sau khi gia hạn, chạy
-  `npm run codegen`, đối chiếu và sửa `src/pages/login.selectors.ts`. Điều kiện "đăng nhập thành công"
-  (URL chứa `main-window`) và request `POST` trong test sai mật khẩu cũng cần xác nhận lại.
+- Selector màn hình đăng nhập lấy từ giao diện thật (thuộc tính `data-auto`). Điều kiện "đăng nhập thành công"
+  (URL chứa `main-window`) và request `POST` trong test sai mật khẩu chưa được kiểm chứng.
+- Nếu Chromium của Playwright báo `spawn UNKNOWN` khi chạy có giao diện, đặt `PW_CHANNEL=chrome` trong `.env`.
 - Trace, video trong `test-results/` và `playwright-report/` có thể chứa mật khẩu. Không chia sẻ công khai.
 
 ## Thêm màn hình mới
