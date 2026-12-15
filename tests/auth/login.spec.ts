@@ -24,7 +24,8 @@ test.describe('Đăng nhập BRAVO', () => {
   test('đăng nhập thất bại khi sai mật khẩu', async ({ page, loginPage, credentials }) => {
     // Chờ server phản hồi trước khi khẳng định vẫn ở trang đăng nhập.
     const serverResponse = page.waitForResponse((r) => r.request().method() === 'POST');
-    await loginPage.login({ ...credentials, password: `${credentials.password}_sai` });
+    // Sai mật khẩu thì không tới màn chọn đơn vị nên bỏ bước chọn đơn vị.
+    await loginPage.login({ ...credentials, password: `${credentials.password}_sai`, branch: undefined });
     await serverResponse;
     await loginPage.expectStillOnLogin();
   });

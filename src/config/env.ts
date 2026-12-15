@@ -16,6 +16,8 @@ export interface Credentials {
   username: string;
   password: string;
   connection: string;
+  /** Mã đơn vị cơ sở chọn sau khi bấm Đăng nhập (vd. A01). Để trống nếu tài khoản chỉ có 1 đơn vị. */
+  branch?: string;
 }
 
 export const env = {
@@ -26,6 +28,7 @@ export const env = {
       username: required('BRAVO_USERNAME'),
       password: required('BRAVO_PASSWORD'),
       connection: required('BRAVO_CONNECTION'),
+      branch: process.env.BRAVO_BRANCH?.trim() || undefined,
     };
   },
 };

@@ -1,0 +1,4 @@
+pywinauto==0.6.9
+python-dotenv
+pillow
+openpyxl
