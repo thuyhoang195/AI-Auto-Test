@@ -10,5 +10,13 @@ export const loginSelectors = {
   connectionButton: '[data-auto="btnSettings"] > button',
   connectionMenu: '.login-connection-menu',
 
+  // Link "Chọn đơn vị cơ sở" trên form đăng nhập mở màn "CHỌN ĐƠN VỊ CƠ SỞ" (#/auth/select-branch).
+  branchLink: 'a.link-branch',
+  branchPageUrl: /auth\/select-branch/,
+  branchSearch: '[data-auto="txtSearch"] input',
+  branchItem: 'selection-item .selection-item',
+  branchItemSelected: 'selection-item .selection-item--selected',
+  branchSubmit: '[data-auto="btn-login"] > button',
+
   licenseExpiredText: /hết hạn được cấp phép truy cập/i,
 };

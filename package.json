@@ -11,12 +11,15 @@
     "test:debug": "playwright test --debug",
     "report": "playwright show-report",
     "codegen": "playwright codegen https://b10-net8.bravo.com.vn/#/auth/login?returnUrl=main-window",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "mau-in": "playwright test tests/print/mau-in-hang-loat.spec.ts --headed",
+    "ket-xuat": "playwright test tests/print/ket-xuat-mau-in.spec.ts --headed"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
     "dotenv": "^18.0.10",
+    "exceljs": "^4.4.0",
     "typescript": "^7.0.2"
   }
 }
